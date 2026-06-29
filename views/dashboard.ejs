@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Lockbox</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card wide">
+    <h1>👋 Welcome, <%= user.username %></h1>
+    <p class="subtitle">You're logged in to Lockbox</p>
+
+    <div class="row">
+      <span>Email</span>
+      <span><%= user.email %></span>
+    </div>
+
+    <div class="row">
+      <span>Two-factor authentication</span>
+      <span>
+        <% if (user.totp_enabled) { %>
+          <span class="badge on">ON</span>
+        <% } else { %>
+          <span class="badge off">OFF</span>
+        <% } %>
+      </span>
+    </div>
+
+    <% if (user.totp_enabled) { %>
+      <form method="POST" action="/2fa/disable">
+        <button type="submit" class="btn danger">Disable 2FA</button>
+      </form>
+    <% } else { %>
+      <a href="/2fa/setup" class="btn secondary" style="display:block; margin-top:22px; text-align:center;">Enable 2FA</a>
+    <% } %>
+
+    <form method="POST" action="/logout">
+      <button type="submit">Log out</button>
+    </form>
+  </div>
+</body>
+</html>
